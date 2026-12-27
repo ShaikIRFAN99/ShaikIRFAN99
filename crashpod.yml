@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: crash-lab
+  labels:
+    app: crash-lab
+spec:
+  restartPolicy: Always
+  containers:
+    - name: crash-container
+      image: busybox:1.36
+      command:
+        - /bin/sh
+        - -c
+        - |
+          echo "BOOT_ERR: missing config.yaml" >&2
+          exit 1
